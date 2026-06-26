@@ -3,7 +3,7 @@ project(away LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)  # use -std=c++17, not -std=gnu++17 (portable C++)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(FetchContent)
 
@@ -23,12 +23,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(doctest)
 
+# --- shared game library ---
+add_library(away_lib STATIC
+  src/Player.cpp
+)
+target_include_directories(away_lib PUBLIC src)
+target_link_libraries(away_lib PUBLIC SDL3::SDL3)
+
 # --- game executable ---
 add_executable(away src/main.cpp)
-target_link_libraries(away PRIVATE SDL3::SDL3)
+target_link_libraries(away PRIVATE away_lib)
 
 # --- tests ---
 enable_testing()
 add_executable(away_tests tests/test_player.cpp)
-target_link_libraries(away_tests PRIVATE doctest::doctest)
+target_link_libraries(away_tests PRIVATE away_lib doctest::doctest)
 add_test(NAME away_tests COMMAND away_tests)
