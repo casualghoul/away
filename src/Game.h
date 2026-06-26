@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include "Player.h"
 
 class Game {
 public:
@@ -15,9 +16,13 @@ public:
     int run();
 
 private:
+    bool loadPlayer();
+
     SDL_Window* window_ = nullptr;
     SDL_Renderer* renderer_ = nullptr;
+    Player player_;
     bool ok_ = false;
+    bool sdl_inited_ = false;
 
     static constexpr int kWindowWidth = 800;
     static constexpr int kWindowHeight = 600;
