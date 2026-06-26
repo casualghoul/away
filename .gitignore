@@ -22,3 +22,6 @@ compile_commands.json
 # --- OS ---
 .DS_Store
 Thumbs.db
+
+# --- subagent-driven-development scratch (briefs, reports, diffs, ledger) ---
+.superpowers/
