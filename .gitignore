@@ -1,1 +1,24 @@
-build/
+# --- Build output ---
+# Out-of-source build directory: holds all CMake-generated files,
+# fetched dependencies (_deps/), and compiled binaries. Regenerated
+# by `cmake -B build`.
+/build/
+
+# --- CMake artifacts (in case of an accidental in-source configure) ---
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
