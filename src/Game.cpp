@@ -70,6 +70,9 @@ int Game::run() {
         Uint64 now = SDL_GetTicks();
         float frameTime = static_cast<float>(now - previous) / 1000.0f;
         previous = now;
+        // Clamp huge frame gaps (e.g. after a debugger pause or stall) so the
+        // accumulator can't run hundreds of catch-up steps at once ("spiral of death").
+        if (frameTime > 0.25f) frameTime = 0.25f;
         accumulator += frameTime;
 
         SDL_Event event;
