@@ -26,6 +26,7 @@ FetchContent_MakeAvailable(doctest)
 # --- shared game library ---
 add_library(away_lib STATIC
   src/Player.cpp
+  src/Game.cpp
 )
 target_include_directories(away_lib PUBLIC src)
 target_link_libraries(away_lib PUBLIC SDL3::SDL3)
